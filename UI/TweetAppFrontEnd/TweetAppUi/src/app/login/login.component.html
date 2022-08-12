@@ -1,0 +1,162 @@
+
+<!--<form>
+    <table>
+        <tr>
+            <td><label>User Name: </label></td>
+            <td><input type="text"/><td></td>
+        </tr>
+        <tr>
+            <td><label>PassWord:</label></td>
+            <td><input type="password"/></td>
+        </tr>
+        <tr>
+        <button value="Login" onclick="">Login</button>
+        </tr>
+    </table>
+
+</form>
+-->
+
+
+<div *ngIf="!forgotPwd">
+
+<div class="container">
+    <div class="row centered-form">
+    <div >
+      <div class="panel panel-default">
+        
+  
+        <!--<div *ngIf="msg !== undefined">
+  
+           <h1>{{msg}}</h1>
+  
+        </div>
+      <div *ngIf="msg == undefined">
+      -->
+      
+  
+        <div class="panel-heading">
+  
+          <h3 class="panel-title">Login Form</h3>
+         </div>
+         <div class="panel-body">
+          <form role="form" [formGroup]="loginForm"(ngSubmit)="onSubmit()" >
+              <div class="form-group">
+                <input type="text" name="loginId" id="loginId" class="form-control input-sm" formControlName="loginId"   placeholder="Enter your login Id">
+                
+              </div>
+        
+                  
+              <div class="form-group">
+            
+                  <input type="password" name="password" id="password" class="form-control input-sm" formControlName="password" placeholder="Enter Password">
+             </div>
+             
+            
+                <div class="form-group" style="margin-left: auto;margin-right: auto;" >
+                  <input type="submit" value="Login" class="btn btn-info btn-block" >
+                </div>
+                <div>
+                  <a [routerLink]="['/api/v1.0/tweets/forgot']" style="color: skyblue;" (click)="onForgotPwd()">Forgt password</a>
+                </div>
+             
+            <div class="form-group" style="width:60%;margin-left: auto;margin-right: auto;"><small>If you dont have account please register here </small></div>
+             <div class="row"style="width:50%;margin-left: auto;margin-right: auto;" >
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                  <div class="form-group" >
+                    <input type="button" value="Register" [routerLink]="['/api/v1.0/tweets/register']" class="btn btn-info" >
+                  </div>
+                </div>
+              </div>
+    
+            
+          </form>
+
+         
+
+        </div>
+  
+     <!--  </div> -->
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+ <div *ngIf="forgotPwd" style="margin-top: 80px;">
+  
+    <form role="form" [formGroup]="forgot"(ngSubmit)="onSubmit()" >
+        <div class="form-group">
+          <input type="text" name="loginId" id="loginId" class="form-control input-sm" formControlName="loginId"   placeholder="Enter your login Id" required>
+          
+        </div>
+  
+            
+        <div class="form-group">
+      
+            <input type="password" name="newPwd" id="newPwd" class="form-control input-sm" formControlName="newPwd" placeholder="Enter New Password">
+       </div>
+       
+       <!--<div class="form-group">
+      
+            <input type="password" name="confirm" id="confirm" class="form-control input-sm"  placeholder="Confirm Password">
+        </div>
+      -->
+      
+          <div class="form-group" style="margin-left: auto;margin-right: auto;" >
+            <button type="submit" value="Update" class="btn btn-info btn-block" (click)="updatePwd()" >Update</button>
+          </div>
+          
+       
+      <div class="form-group" style="width:60%;margin-left: auto;margin-right: auto;"><small>If you dont have account please register here </small></div>
+       <div class="row"style="width:50%;margin-left: auto;margin-right: auto;" >
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <div class="form-group" >
+              <input type="button" value="Register" [routerLink]="['/api/v1.0/tweets/register']" class="btn btn-info" >
+            </div>
+          </div>
+        </div>
+
+      
+    </form>
+    
+     
+ </div>
+  
+
+
+
+
+
+<!--
+<div class="container vh-100">
+    <div class="row justify-content-center h-100">
+        <div class="card my-auto shadow">
+            <div class="card-body px-5">
+                <div class="text-center">
+                
+                </div>
+                <div class="text-center">
+                    <h2>Welcome</h2>
+                </div>
+                <p style="color: lightslategray; text-align: center;">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please enter your login
+                    details&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                        <input type="email" id="loginId" placeholder="Email" class="form-control" formControlName="loginId"
+                            name="loginId" />
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Password" class="form-control"
+                            formControlName="password" name="password" />
+                    </div>
+                    <input type="submit" class="btn btn-primary w-100" value="Login" name="">
+                </form>
+            </div>
+            <div class="card-footer text-right">
+                <small><a routerLink="../forgot-password">Forgot Password</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+-->

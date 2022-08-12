@@ -1,0 +1,5 @@
+FROM openjdk:8-jdk-alpine
+LABEL maintainer="nandini.kalasani"
+EXPOSE 8081
+ADD target/PostTweet-0.0.1-SNAPSHOT PostTweet-0.0.1-SNAPSHOT
+ENTRYPOINT ["java", "-jar", "/UserLogin-0.0.1-SNAPSHOT.jar"]

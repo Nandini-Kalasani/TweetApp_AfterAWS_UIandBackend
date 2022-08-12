@@ -1,0 +1,86 @@
+<div class="main" style="width: 100%;">
+  <div >
+  <app-navigation></app-navigation>  
+  
+  </div>
+  <div style="width: 100%;">
+    <input type="text" [(ngModel)]="postTweet.tweet" size="200" placeholder="Add new Post here" style="width: 50%;">
+    <button style="width: 20%;background-color:palevioletred;" (click)="addPost()">Post</button>
+   <!-- <button value="click" (click)="getAllUsers()" style="width:30%;height: 30px;">All Users</button>-->
+   <!--<button style="width:30%;height: 30px; background-color: indianred;" >
+   <app-search-bar></app-search-bar>
+   </button>-->
+
+  </div>
+  <div style="border: 1px solid black;">
+        <div class="main_div parent" *ngFor="let t of tweets" style="float: left;width:70%">
+            <div class="avatar_div">
+             <app-avatar></app-avatar> 
+            </div>
+            <div class="div_2 child"> 
+                <div style="width: 100%;">
+                    <div style=" ">
+                    <label style="color:red;">@Handle_{{firstName}}</label>
+                    <label>.</label>
+                    <label>{{t.postedOn}}</label>
+                    </div>
+                    <div style="float: right;">
+                            <div *ngIf="!editable">
+                            <button class="fas fa-edit" (click)="onToggle(t.tweetId)" style="color: skyblue;background-color: white;"></button>
+                            
+                            </div>
+                            <div *ngIf="editable">
+                              <button class="fa fa-save" (click)="updatePost(t.tweetId)" style="color:goldenrod;background-color: white;"></button>
+                              <button (click)="onToggle(t.tweetId)" style="color:red;background-color: white;">Cancel</button>
+                            </div>
+
+                    </div>
+                    <div style="float: right; ">
+                        <button class="fas fa-trash-alt" (click)="onDelete(t.tweetId)"></button>
+                    </div>
+
+                </div>
+
+
+              <!--- <div [attr.contenteditable]="editable">-->
+              <input [(ngModel)]="t.tweet" [attr.contenteditable]="editable" [disabled]="b"  (change)="changeValue(t.tweet)" ngModel maxlength="144" >
+               
+
+                <!-- <div [attr.contenteditable]="editable" [(ngModel)]="t.tweet" (change)="changeValue(t.tweet)">{{t.tweet}}</div>-->
+                 <!--<div  ><textarea [attr.contenteditable]="editable" []="t.tweet">{{t.tweet}}</textarea></div>-->
+                <!-- <div *ngIf="editable">
+                     <button (click)="updatePost(t.tweetId)" >Save</button>
+                 </div>-->
+                 
+            </div>
+        </div>
+     
+        <div class="userList" style="width:30%;float: right;">
+            
+           <div *ngIf="users !== undefined" >
+              <div *ngFor="let u of users">
+                <ul>
+                 <li><a [routerLink]="['/api/v1.0/tweets/tweets/otheruser']" routerLinkActive="active" (click)="otherUser(u.loginId)">{{u.firstName}}</a></li>
+                </ul>
+              </div>
+             </div>
+             
+        </div>
+
+
+         
+
+  </div>
+  <div *ngIf="msg!==undefined">
+      <h1>{{msg}}</h1>
+  </div>
+</div>
+<!--<div class="users_div" [(ngModel)]="users" *ngIf="flag == true" class="child"  id="content"> -->
+
+   
+ <!--</div>-->
+
+
+
+
+

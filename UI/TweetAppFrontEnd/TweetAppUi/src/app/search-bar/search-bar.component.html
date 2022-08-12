@@ -1,0 +1,20 @@
+
+<!--<form  >
+    
+        <input  type="text" placeholder="Search User" aria-label="Number" style="border-radius: 8px;" 
+          >
+    </form> -->
+  <div>
+    <form autocomplete="off" action="/action_page.php">
+      <div class="autocomplete" style="width:300px;">
+        <input id="myInput" type="text" name="myCountry" [(ngModel)]="name" placeholder="Search User">
+      </div>
+      <input type="submit" (click)="onSearch()" style="">
+    </form> 
+  </div>
+    <div *ngIf="user !== undefined">
+      <a [routerLink]="['/api/v1.0/tweets/tweets/otheruser']" routerLinkActive="active" (click)="otherUser(user.loginId)" style="color: red;">{{user.firstName}}</a>
+    </div>
+    <div *ngIf="userNotFound !== undefined">
+      <p>{{userNotFound}}</p>
+    </div>

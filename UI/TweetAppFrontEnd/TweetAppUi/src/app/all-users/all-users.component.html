@@ -1,0 +1,17 @@
+<div style="width: 100%;">
+<app-navigation></app-navigation>
+<app-search-bar></app-search-bar>
+<div style="">
+    <div class="userList" style="width:50%;">
+            
+        <div *ngIf="users !== undefined" >
+           <div *ngFor="let u of users">
+             <ul>
+              <li><a [routerLink]="['/api/v1.0/tweets/tweets/otheruser']" routerLinkActive="active" (click)="otherUser(u.loginId)">{{u.firstName}}</a></li>
+             </ul>
+           </div>
+          </div>
+          
+     </div>
+</div>
+</div>

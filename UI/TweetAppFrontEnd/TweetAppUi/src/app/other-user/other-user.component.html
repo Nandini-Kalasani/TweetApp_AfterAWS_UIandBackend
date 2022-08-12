@@ -1,0 +1,63 @@
+
+<app-navigation></app-navigation>  
+<div style="width:100%">
+   
+
+    <div class="main_div parent" *ngFor="let t of otherTweets" style="float: left;width:70%;">
+        <div class="avatar_div child">
+            <ngx-avatar  [name]="otherUserName" value="28%" bgColor="#000000" fgColor="#58D3F7" size="60"></ngx-avatar>
+        </div>
+        <div class="div_2 child"> 
+            <div style="width: 100%;">
+                <div style=" ">
+                <label style="color: red;">@Handle_{{t.userLoginId}}</label>
+                <label>.</label>
+                <label>{{t.postedOn}}</label>
+                </div>
+                <div style="float: right;">
+                        
+                        
+
+                </div>
+                
+
+             </div>
+
+
+          <!--- <div [attr.contenteditable]="editable">-->
+              <div>
+                     {{t.tweet}}
+              </div>
+
+              <div>
+                  <button (click)=like(t.tweetId)>Like</button>
+                  <label>{{t.likes}}</label>
+                  <button (click)=reply(t.tweetId)>Reply</button>
+                  <button (click)="getReplies(t.tweetId)">Replies</button>
+              </div>
+              <div *ngIf="flag">
+                <input type="text" [(ngModel)]="t.reply" (change)="changeValue(t.reply)" ngModel maxlength="144">
+                <button (click)="onComment(t.tweetId)">submit</button>
+              </div>
+              <div>
+                  
+              </div>
+              <div *ngIf="replies !== undefined" class="child">
+                 <div *ngFor="let r of replies" >
+                     <label style="color:red">{{r.comment}}</label>
+                     <label>__PostedOn__{{r.repliedOn}}</label>
+                 </div>
+                  
+              </div>
+             
+        </div>
+</div>
+      
+
+<div *ngIf="msg!==undefined">
+  <h1>{{msg}}</h1>
+</div>
+</div>
+
+
+

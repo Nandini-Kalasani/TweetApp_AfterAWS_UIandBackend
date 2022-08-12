@@ -1,0 +1,19 @@
+button{
+    border-radius: 8px;
+}
+.parent {
+    
+    
+    text-align: center;
+
+
+  }
+  .child {
+    display: inline-block;
+    vertical-align: middle;
+    
+    
+  }
+  .avatar_div, .div_2{
+    display: inline-block;
+}
